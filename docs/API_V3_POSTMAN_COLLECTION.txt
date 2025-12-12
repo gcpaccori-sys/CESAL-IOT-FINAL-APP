@@ -1,0 +1,501 @@
+# CESAL IoT Dashboard - API v3 Postman Collection
+# Base URL: https://citeapurimac.org/NawapariyProject/api-v3
+
+## Authentication Endpoints
+
+### POST /auth/login
+Description: Authenticate user and get access token
+Method: POST
+Headers:
+  Content-Type: application/json
+Body (JSON):
+{
+  "email": "admin@cesal.org",
+  "password": "admin123"
+}
+Response:
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "user": {...},
+    "token": "..."
+  }
+}
+
+### POST /auth/logout
+Description: Logout current user
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+
+### GET /auth/me
+Description: Get current user information
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+## Dashboard Endpoints
+
+### GET /dashboard/summary
+Description: Get dashboard summary with all metrics
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### GET /dashboard/stats
+Description: Get dashboard statistics
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+## Sensor Endpoints
+
+### GET /sensors/dashboard
+Description: Get sensor dashboard data
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### GET /sensors/list
+Description: Get list of all sensors
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - estado: activo|inactivo
+  - tipo: temperatura|humedad|etc
+  - parcela_id: number
+  - estacion_id: number
+
+### GET /sensors/{id}
+Description: Get specific sensor details
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### POST /sensors/create
+Description: Create new sensor
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nombre": "Sensor Name",
+  "tipo": "temperatura",
+  "parcela_id": 1,
+  "estado": "activo"
+}
+
+### PUT /sensors/{id}
+Description: Update sensor
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nombre": "Updated Name",
+  "estado": "inactivo"
+}
+
+### DELETE /sensors/{id}
+Description: Delete sensor
+Method: DELETE
+Headers:
+  Authorization: Bearer {token}
+
+## Sensor Data Endpoints
+
+### POST /sensor-data/receive
+Description: Receive sensor data from IoT devices
+Method: POST
+Headers:
+  Content-Type: application/json
+Body (JSON):
+{
+  "estacion_id": 1,
+  "temp_ambiente": 25.5,
+  "humedad_ambiente": 65.2,
+  "radiacion": 450,
+  ...
+}
+
+### GET /sensor-data/latest
+Description: Get latest sensor readings
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - parcela_id: number
+  - estacion_id: number
+  - limit: number (default: 10)
+
+### GET /sensor-data/historical
+Description: Get historical sensor data
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - parcela_id: number
+  - estacion_id: number
+  - sensor_type: string
+  - start_date: YYYY-MM-DD
+  - end_date: YYYY-MM-DD
+  - interval: hour|day|week|month
+
+### GET /sensor-data/statistics
+Description: Get sensor data statistics
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - parcela_id: number
+  - estacion_id: number
+  - days: number (default: 7)
+
+### GET /sensor-data/parcela/{id}
+Description: Get all sensor data for a specific parcela
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+## Zone Endpoints
+
+### GET /zones/list
+Description: Get list of all zones
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### GET /zones/{id}
+Description: Get specific zone details
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### POST /zones/create
+Description: Create new zone
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nombre": "Zone Name",
+  "ubicacion": "Location",
+  "area_hectareas": 10.5,
+  "altitud": 3200,
+  "descripcion": "Description"
+}
+
+### PUT /zones/{id}
+Description: Update zone
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+
+### DELETE /zones/{id}
+Description: Delete zone
+Method: DELETE
+Headers:
+  Authorization: Bearer {token}
+
+## Parcel Endpoints
+
+### GET /parcels
+Description: Get list of parcels
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - zona_id: number (filter by zone)
+
+### GET /parcels/{id}
+Description: Get specific parcel details
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### POST /parcels/create
+Description: Create new parcel
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nombre": "Parcel Name",
+  "zona_id": 1,
+  "area_hectareas": 2.5,
+  "cultivo_actual": "Quinoa"
+}
+
+### PUT /parcels/{id}
+Description: Update parcel
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+
+### DELETE /parcels/{id}
+Description: Delete parcel
+Method: DELETE
+Headers:
+  Authorization: Bearer {token}
+
+## Station Endpoints
+
+### GET /stations
+Description: Get list of all stations
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### GET /stations/{id}
+Description: Get specific station details
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### POST /stations/create
+Description: Create new station
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nombre": "Station Name",
+  "ubicacion": "Location",
+  "latitud": -13.6333,
+  "longitud": -72.8833,
+  "estado": "activo"
+}
+
+### PUT /stations/{id}
+Description: Update station
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+
+### DELETE /stations/{id}
+Description: Delete station
+Method: DELETE
+Headers:
+  Authorization: Bearer {token}
+
+## Alert Endpoints
+
+### GET /alerts/list
+Description: Get list of alerts
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - estado: activo|resuelto|reconocido
+  - nivel: critico|alto|medio|bajo
+  - limit: number
+
+### GET /alerts/active
+Description: Get active alerts only
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### POST /alerts/create
+Description: Create new alert
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "tipo": "temperatura_alta",
+  "nivel": "alto",
+  "mensaje": "Alert message",
+  "sensor_id": 1
+}
+
+### PUT /alerts/{id}/acknowledge
+Description: Acknowledge an alert
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "notes": "Acknowledged by operator"
+}
+
+### PUT /alerts/{id}/resolve
+Description: Resolve an alert
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "notes": "Issue resolved"
+}
+
+## User Management Endpoints
+
+### GET /users/list
+Description: Get list of all users (Admin only)
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### GET /users/{id}
+Description: Get specific user details
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### POST /users/create
+Description: Create new user (Admin only)
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nombre": "User Name",
+  "email": "user@cesal.org",
+  "password": "password123",
+  "nivel": "visualizador",
+  "telefono": "+51 987 654 321",
+  "departamento": "Department"
+}
+
+### PUT /users/{id}
+Description: Update user (Admin only)
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nombre": "Updated Name",
+  "nivel": "operador",
+  "estado": "activo"
+}
+
+### DELETE /users/{id}
+Description: Delete user (Admin only)
+Method: DELETE
+Headers:
+  Authorization: Bearer {token}
+
+### PUT /users/{id}/change-status
+Description: Change user status (Admin only)
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "estado": "activo|inactivo"
+}
+
+### PUT /users/{id}/change-level
+Description: Change user level (Admin only)
+Method: PUT
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "nivel": "admin|operador|visualizador"
+}
+
+## Permissions Endpoints
+
+### GET /permissions/list
+Description: Get list of all available permissions
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### GET /permissions/user/{user_id}
+Description: Get permissions for specific user
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+
+### POST /permissions/grant
+Description: Grant permission to user (Admin only)
+Method: POST
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "usuario_id": 2,
+  "permiso_nombre": "manage_users"
+}
+
+### DELETE /permissions/revoke
+Description: Revoke permission from user (Admin only)
+Method: DELETE
+Headers:
+  Authorization: Bearer {token}
+  Content-Type: application/json
+Body (JSON):
+{
+  "usuario_id": 2,
+  "permiso_nombre": "manage_users"
+}
+
+## Audit Log Endpoints
+
+### GET /audit/logs
+Description: Get audit logs (Admin only)
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - usuario_id: number
+  - accion: string
+  - start_date: YYYY-MM-DD
+  - end_date: YYYY-MM-DD
+  - limit: number
+
+### GET /audit/stats
+Description: Get audit statistics (Admin only)
+Method: GET
+Headers:
+  Authorization: Bearer {token}
+Query Parameters:
+  - days: number (default: 30)
+
+## Health Check Endpoints
+
+### GET /health
+Description: Check API health status
+Method: GET
+
+### GET /health/database
+Description: Check database connection
+Method: GET
+
+### GET /health/cors
+Description: Check CORS configuration
+Method: GET
+
+## Notes:
+- All authenticated endpoints require Bearer token in Authorization header
+- All POST/PUT requests require Content-Type: application/json
+- Dates should be in YYYY-MM-DD format
+- Times should be in HH:MM:SS format or ISO 8601
+- All responses follow the format:
+  {
+    "success": boolean,
+    "message": string,
+    "data": object|array,
+    "timestamp": string
+  }

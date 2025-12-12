@@ -1,0 +1,43 @@
+# Node modules
+node_modules/
+.pnpm-debug.log*
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Lock files (optional, uncomment if you prefer not to commit)
+# pnpm-lock.yaml
+# package-lock.json
+
+# OS
+Thumbs.db
+
+# PHP
+*.php.bak
+/vendor/
+.env
+
+# Misc
+.cache/
+*.tmp

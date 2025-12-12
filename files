@@ -1,0 +1,61 @@
+components/sensor-chart.tsx
+\`\`\`tsx
+import React from 'react';
+
+const SensorChart = () => {
+;// '',,7;ERSaaaccceeeeeefffimmooprrrssttttttuu{{}} This line will be deleted
+return (
+  <div>
+    Sensor Chart
+  </div>
+);
+};
+
+export default SensorChart;
+\`\`\`
+
+components/sensor-comparison.tsx
+\`\`\`tsx
+import React from 'react';
+
+const SensorComparison = () => {
+;// '',,7;ERSaaaccceeeeeefffimmooprrrssttttttuu{{}} This line will be deleted
+return (
+  <div>
+    Sensor Comparison
+  </div>
+);
+};
+
+export default SensorComparison;
+\`\`\`
+
+components/sensor-chart.tsx
+\`\`\`tsx
+import React from 'react';
+
+const SensorChart = () => {
+return (
+  <div>
+    Sensor Chart
+  </div>
+);
+};
+
+export default SensorChart;
+\`\`\`
+
+components/sensor-comparison.tsx
+\`\`\`tsx
+import React from 'react';
+
+const SensorComparison = () => {
+return (
+  <div>
+    Sensor Comparison
+  </div>
+);
+};
+
+export default SensorComparison;
+\`\`\`
